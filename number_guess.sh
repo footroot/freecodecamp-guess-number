@@ -22,3 +22,26 @@ guesses=0
 echo "Guess the secret number between 1 and 1000:"
 read -r guess
 
+while [[ "$guess" != "$secret_number" ]]; do
+  if [[ ! "$guess" =~ ^-?[0-9]+$ ]]; then
+    echo "That is not an integer, guess again:"
+  else
+    ((guesses++))
+    if (( guess > secret_number )); then
+      echo "It's lower than that, guess again:"
+    else
+      echo "It's higher than that, guess again:"
+    fi
+  fi
+  read -r guess
+done
+
+((guesses++))
+echo "You guessed it in $guesses tries. The secret number was $secret_number. Nice job!"
+
+if [[ "$user_exists" -eq 0 ]]; then
+  $PSQL "INSERT INTO users (username) VALUES ('$escaped_username')" > /dev/null
+fi
+
+$PSQL "INSERT INTO games (username, number_of_guesses) VALUES ('$escaped_username', $guesses)" > /dev/null
+EOF
