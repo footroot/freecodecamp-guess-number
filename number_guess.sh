@@ -45,3 +45,5 @@ fi
 
 $PSQL "INSERT INTO games (username, number_of_guesses) VALUES ('$escaped_username', $guesses)" > /dev/null
 EOF
+
+chmod +x number_guess.sh
